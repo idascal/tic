@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baze de Date și Form în Excel</title>
+    <style>
+        :root {
+            --primary: #107c41;
+            --primary-dark: #0b5a2f;
+            --primary-light: #e6f4ea;
+            --text: #1f2937;
+            --text-muted: #4b5563;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --border: #e5e7eb;
+            --warning-bg: #fffbeb;
+            --warning-border: #f59e0b;
+            --warning-text: #92400e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+
+        nav.toc {
+            background-color: var(--primary-light);
+            padding: 1.25rem 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav.toc h2 {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary-dark);
+            margin-bottom: 0.6rem;
+        }
+
+        nav.toc ul {
+            list-style: none;
+            display: block;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
+        }
+
+        nav.toc a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        nav.toc a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            padding: 2rem;
+        }
+
+        section.part {
+            margin-bottom: 2.75rem;
+        }
+
+        section.part:last-child {
+            margin-bottom: 0;
+        }
+
+        .part-badge {
+            display: inline-block;
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+
+        h2.part-title {
+            font-size: 1.5rem;
+            color: var(--text);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            margin: 1.5rem 0 0.75rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        li {
+            margin-bottom: 0.55rem;
+        }
+
+        li strong {
+            color: var(--text);
+        }
+
+        code, kbd {
+            background-color: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 0.12rem 0.4rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88em;
+            color: #111827;
+        }
+
+        .note-box {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 0.9rem 1.1rem;
+            border-radius: 0 6px 6px 0;
+            margin: 1rem 0 1.25rem;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .warning-box {
+            background-color: var(--warning-bg);
+            border-left: 4px solid var(--warning-border);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            margin-top: 1.25rem;
+        }
+
+        .warning-box h3 {
+            color: var(--warning-text);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .warning-box ul {
+            margin-bottom: 0;
+            color: var(--warning-text);
+        }
+
+        hr.divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 2.5rem 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.25rem 2rem;
+            background-color: #f9fafb;
+            border-top: 1px solid var(--border);
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+            nav.toc {
+                display:inline;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Baze de Date și Form în Excel</h1>
+            <p>Organizarea datelor în tabele structurate și introducerea rapidă a înregistrărilor</p>
+        </header>
+
+        <nav class="toc">
+            <h2>Cuprins rapid</h2>
+            <ul>
+                <li><a href="#creare-baza-date">1. Crearea bazei de date (Excel Table)</a></li>
+                <li><a href="#functii-gestionare">2. Funcții utile de gestionare</a></li>
+                <li><a href="#activare-form">3. Activarea butonului Form</a></li>
+                <li><a href="#utilizare-form">4. Introducerea datelor cu Form</a></li>
+                <li><a href="#limitari-form">5. Limitări importante</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section class="part" id="creare-baza-date">
+                <span class="part-badge">Partea I</span>
+                <h2 class="part-title">Cum creezi o bază de date în Excel</h2>
+                <p>Pentru a crea o bază de date eficientă în Excel, cel mai bun mod este să organizezi datele într-un <strong>tabel structurat oficial (Excel Table)</strong>. Respectarea unor reguli simple îți permite să folosești foaia de calcul exact ca pe o bază de date.</p>
+
+                <h3>1. Pregătirea structurii (Reguli de bază)</h3>
+                <p>Înainte de a transforma datele în tabel, asigură-te că foaia de lucru respectă aceste principii:</p>
+                <ul>
+                    <li><strong>Un singur rând de antet (Header):</strong> Primul rând trebuie să conțină numele unice ale coloanelor (ex: <code>ID</code>, <code>Nume</code>, <code>Email</code>, <code>Data_Comenzii</code>, <code>Valoare</code>).</li>
+                    <li><strong>Fără rânduri sau coloane complet goale:</strong> Păstrează datele compacte, astfel încât Excel să recunoască automat limitele bazei de date.</li>
+                    <li><strong>Fără celule îmbinate (Merge Cells):</strong> Evită opțiunea <em>Merge &amp; Center</em> în interiorul datelor, deoarece blochează sortarea și filtrarea.</li>
+                    <li><strong>Un singur tip de date per coloană:</strong> Introdu doar date calendaristice în coloana de dată și doar numere în coloana de sume.</li>
+                </ul>
+
+                <h3>2. Crearea bazei de date (Pas cu pas)</h3>
+                <ol>
+                    <li><strong>Introdu antetele</strong> pe primul rând (de exemplu, de la celula <code>A1</code> la <code>H1</code>) și adaugă cel puțin un rând de date dedesubt (<code>A2:H2</code>).
+                    <br><img src="p7_excel.png"></li>
+                    <li><strong>Selectează o celulă</strong> din interiorul datelor tale.</li>
+                    <li><strong>Apasă combinația de taste</strong> <kbd>Ctrl</kbd> + <kbd>T</kbd> (sau mergi în meniul de sus la <strong>Insert</strong> &gt; <strong>Table</strong>).
+                        <br><img src="p5_excel.png"></li>
+                    <li><strong>Bifează căsuța „My table has headers”</strong> în fereastra care apare și apasă <strong>OK</strong>.
+                    <br><img src="p6_excel.png"></li>
+                </ol>
+                <div class="note-box">
+                    Acum datele tale sunt formatate ca un tabel inteligent: primești automat butoane de filtrare și sortare pe fiecare coloană, iar formulele sau formatările se vor extinde singure când adaugi rânduri noi.
+                </div>
+
+                <h3 id="functii-gestionare">3. Funcții utile pentru gestionarea bazei de date</h3>
+                <ul>
+                    <li><strong>Validarea datelor (Data Validation):</strong> Selectează o coloană și mergi la <strong>Data</strong> &gt; 
+                        <strong>Data Validation</strong> pentru a crea liste derulante (dropdown) sau pentru a restricționa introducerea datelor greșite 
+                        (ex: să nu poți scrie text într-o coloană de numere).
+                        <br><img src="p1_excel.png">
+                        <br><img src="p2_excel.png">
+                        <br><img src="p3_excel.png"></li>
+                    <li><strong>Eliminarea dublurilor:</strong> Mergi la <strong>Data</strong> &gt; <strong>Remove Duplicates</strong> pentru a curăța rapid înregistrările repetate.</li>
+                    <li><strong>Formular de introducere rapidă (Form):</strong> Dacă ai multe coloane, poți activa butonul <em>Form</em> pentru a introduce datele într-o fereastră dedicată, rând cu rând (detaliat în Partea a II-a).</li>
+                </ul>
+            </section>
+
+            <hr class="divider">
+
+            <section class="part" id="activare-form">
+                <span class="part-badge">Partea a II-a</span>
+                <h2 class="part-title">Cum folosești funcția Form în Excel</h2>
+                <p>Pentru a folosi funcția <strong>Form</strong> în Excel, trebuie mai întâi să o activezi în bara de acces rapid (deoarece este ascunsă implicit), iar apoi o poți folosi pentru a adăuga, edita sau căuta rânduri într-o fereastră dedicată.</p>
+
+                <h3>1. Activarea butonului Form (se face o singură dată)</h3>
+                <ol>
+                    <li>Deschide Excel și mergi în colțul din stânga sus la <strong>File</strong> (Fișier) &gt; <strong>Options</strong> (Opțiuni), jos de tot.</li>
+                    <li>În fereastra nouă, selectează <strong>Quick Access Toolbar</strong> (Bara de instrumente Acces rapid) din meniul din stânga.</li>
+                    <li>Sus, la meniul derulant <em>Choose commands from</em>, schimbă din <em>Popular Commands</em> în <strong>All Commands</strong> (Toate comenzile).</li>
+                    <li>Derulează în jos până la litera <strong>F</strong>, selectează <strong>Form...</strong> și apasă butonul <strong>Add &gt;&gt;</strong> (Adăugare) din mijloc.
+                        <br><img src="p8_excel.png"></li>
+                    <li>Apasă <strong>OK</strong>. Acum vei vedea o iconiță mică cu un formular în bara de sus a ferestrei Excel.
+                        <br><img src="p9_excel.png"></li>
+                </ol>
+                <div class="note-box">
+                    <strong>Notă pentru Mac:</strong> Opțiunea se activează din meniul de sus <strong>Excel</strong> &gt; <strong>Preferences</strong> &gt; <strong>Ribbon &amp; Toolbar</strong> &gt; tab-ul <strong>Quick Access Toolbar</strong> &gt; <strong>All Commands</strong> &gt; <strong>Form</strong>.
+                </div>
+
+                <h3 id="utilizare-form">2. Cum introduci și gestionezi datele cu Form</h3>
+                <ol>
+                    <li><strong>Selectează o celulă</strong> din interiorul tabelului tău (este esențial ca datele să fie deja formatate ca tabel cu <kbd>Ctrl</kbd> + <kbd>T</kbd> sau să aibă un rând de antet clar).</li>
+                    <li><strong>Apasă iconița Form</strong> din bara de acces rapid de sus. Se va deschide o fereastră în care fiecare coloană a tabelului devine o căsuță de completat.</li>
+                    <li><strong>Folosește butoanele din dreapta ferestrei:</strong>
+                        <ul>
+                            <li><strong>New (Nou):</strong> Adaugă un rând nou la finalul tabelului. Scrie datele, folosește tasta <kbd>Tab</kbd> pentru a trece la următorul câmp, iar la final apasă <kbd>Enter</kbd> pentru a salva.</li>
+                            <li><strong>Find Prev / Find Next:</strong> Navighează rapid înapoi sau înainte prin înregistrările existente.</li>
+                            <li><strong>Delete (Ștergere):</strong> Șterge definitiv rândul afișat în acel moment.</li>
+                            <li><strong>Criteria (Criterii):</strong> Îți permite să cauți înregistrări. Apasă <em>Criteria</em>, scrie ce cauți într-unul dintre câmpuri (ex: <code>&gt;500</code> la valoare sau un nume specific) și apasă <kbd>Enter</kbd> pentru a filtra rezultatele în formular.</li>
+                            <li><strong>Restore (Restabilire):</strong> Anulează modificările făcute într-o căsuță înainte de a le salva.</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <div class="warning-box" id="limitari-form">
+                    <h3>Limitări importante de știut</h3>
+                    <ul>
+                        <li><strong>Maxim 32 de coloane:</strong> Formularul nativ din Excel nu funcționează dacă tabelul are mai mult de 32 de coloane.</li>
+                        <li><strong>Câmpurile cu formule sunt blocate:</strong> Dacă o coloană conține o formulă, formularul îi va afișa rezultatul, dar nu te va lăsa să o editezi manual din fereastră.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            Ghid practic Microsoft Excel &bull; Organizarea și gestionarea bazelor de date
+        </footer>
+    </div>
+</body>
+</html>
